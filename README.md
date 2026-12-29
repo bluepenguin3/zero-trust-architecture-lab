@@ -120,7 +120,7 @@ Packet captures were analyzed using Wireshark/TShark to examine permitted and bl
 Clone the repository and enter the project directory:
 
 ```bash
-git clone <YOUR-REPOSITORY-URL>
+git clone https://github.com/bluepenguin3/zero-trust-architecture-lab
 cd zta-project
 ```
 
