@@ -1,0 +1,29 @@
+
+table inet zta_filter {
+
+    chain forward {
+        type filter hook forward priority 0;
+        policy drop;
+
+        # Drop invalid connections.
+        ct state invalid counter drop
+
+        # Permit return traffic for established connections.
+        ct state established,related counter accept
+
+        # Allow employee access to the employee web service.
+        iifname "fw-emp" oifname "fw-srv" ip saddr 10.10.10.2 ip daddr 10.10.30.2 tcp dport 8000 ct state new counter accept
+
+        # Allow administrator access to both services.
+        iifname "fw-adm" oifname "fw-srv" ip saddr 10.10.20.2 ip daddr 10.10.30.2 tcp dport { 8000, 9000 } ct state new counter accept
+
+        # Explicitly block employee access to management.
+        iifname "fw-emp" oifname "fw-srv" tcp dport 9000 counter drop
+
+        # Prevent employee-to-administrator lateral movement.
+        iifname "fw-emp" oifname "fw-adm" counter drop
+
+        # Drop all remaining forwarded traffic.
+        counter drop
+    }
+}

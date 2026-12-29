@@ -1,0 +1,51 @@
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Python environments and cache
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+
+# Databases and audit records
+*.db
+*.sqlite
+*.sqlite3
+zta_audit.jsonl
+
+# Application and network logs
+logs/
+network-lab/logs/
+*.log
+*.pid
+
+# Backup files
+*.backup
+*.before-*
+*.milestone-*
+
+# Temporary files
+*.tmp
+*.temp
+
+# Generated documents not yet reviewed
+/database
+/os
+/tempfile
+/time
+
+# IDE and operating system files
+.vscode/
+.idea/
+.DS_Store
+
+# Raw packet captures and potentially sensitive traffic
+*.pcap
+*.pcapng
+-host 10.10.10.2 and tcp port 9000
+
+# Local evidence checksum manifest
+SHA256SUMS.txt
+SHA256SUMS.txt
