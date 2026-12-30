@@ -1,4 +1,4 @@
-# Design and Implementation of a Zero Trust Architecture for a Small Enterprise Network
+# Design and Implementation of a Zero Trust Architecture for a Small Enterprise Network(prototype)
 
 ## Project Overview
 
